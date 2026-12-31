@@ -1,0 +1,7 @@
+bin/
+obj/
+app/
+TestResults/
+*.user
+.vs/
+配布/

@@ -1,0 +1,66 @@
+<Window x:Class="GameLauncher.EditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ゲームを追加" Width="640" SizeToContent="Height" ResizeMode="NoResize"
+        MaxHeight="{x:Static SystemParameters.MaximizedPrimaryScreenHeight}"
+        Style="{StaticResource AppWindow}" ShowInTaskbar="False" WindowStartupLocation="CenterOwner">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+    <Border Margin="24" Background="{StaticResource Surface}" CornerRadius="8">
+    <StackPanel Margin="24">
+        <TextBlock x:Name="NoticeText" TextWrapping="Wrap" Margin="0,0,0,16" Visibility="Collapsed"
+                   Text="ショートカットから読み取りました。内容を確認して「保存」を押してください。本体のプログラム名は読み取れないため、空欄のままだとプレイ時間を記録しません。" />
+        <Label Content="名前" Target="{Binding ElementName=NameBox}" Padding="0,0,0,4" />
+        <TextBox x:Name="NameBox" MaxLength="100" />
+
+        <TextBlock Text="画像（省略できます）" FontWeight="Bold" Margin="0,16,0,4" />
+        <StackPanel Orientation="Horizontal">
+            <Grid Width="64" Height="64" Margin="0,0,16,0" Background="{StaticResource Placeholder}">
+                <TextBlock Text="自動" Foreground="{StaticResource FgMuted}" FontSize="12"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <Image x:Name="Preview" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" />
+            </Grid>
+            <Button x:Name="PickImageButton" Content="画像を選ぶ" VerticalAlignment="Center" Click="PickImageButton_Click" />
+            <Button x:Name="RemoveImageButton" Content="画像を外す" VerticalAlignment="Center" Margin="8,0,0,0"
+                    IsEnabled="False" Click="RemoveImageButton_Click" />
+        </StackPanel>
+        <TextBlock Foreground="{StaticResource FgMuted}" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0"
+                   Text="選ばないときは、exe のアイコンを出します。アイコンがなければ、名前の1文字目を出します。" />
+
+        <TextBlock Text="起動方法" FontWeight="Bold" Margin="0,16,0,4" />
+        <StackPanel Orientation="Horizontal">
+            <RadioButton x:Name="ExeRadio" Content="exe（プログラムを開く）" GroupName="Type" IsChecked="True"
+                         Margin="0,0,24,0" Checked="Type_Checked" />
+            <RadioButton x:Name="UrlRadio" Content="URL（DMM・Steam・Epic Games）" GroupName="Type" Checked="Type_Checked" />
+        </StackPanel>
+
+        <Label x:Name="TargetLabel" Content="exe の場所" Target="{Binding ElementName=TargetBox}" />
+        <DockPanel>
+            <Button x:Name="BrowseButton" DockPanel.Dock="Right" Content="参照..." Height="36" Margin="8,0,0,0"
+                    Click="BrowseButton_Click" />
+            <TextBox x:Name="TargetBox" MaxLength="2000" />
+        </DockPanel>
+
+        <StackPanel x:Name="ArgsPanel">
+            <Label Content="引数（省略できます。1行に1つずつ）" Target="{Binding ElementName=ArgsBox}" />
+            <TextBox x:Name="ArgsBox" Height="64" VerticalContentAlignment="Stretch" MaxLength="4000" AcceptsReturn="True"
+                     VerticalScrollBarVisibility="Auto" />
+        </StackPanel>
+
+        <Label Content="本体のプログラム名（省略できます）" Target="{Binding ElementName=ProcessBox}" />
+        <TextBox x:Name="ProcessBox" MaxLength="200" />
+        <TextBlock Foreground="{StaticResource FgMuted}" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0"
+                   Text="プレイ時間の記録に使います。空欄だと記録しません。ゲーム中にタスクマネージャーの「詳細」に出る名前です（例: SampleGame.exe）。" />
+
+        <TextBlock x:Name="ErrorText" Foreground="{StaticResource Error}" TextWrapping="Wrap" Margin="0,12,0,0" />
+
+        <DockPanel Margin="0,12,0,0" LastChildFill="False">
+            <Button x:Name="DeleteButton" DockPanel.Dock="Left" Content="一覧から外す"
+                    Visibility="Collapsed" Click="DeleteButton_Click" />
+            <Button x:Name="CancelButton" DockPanel.Dock="Right" Content="キャンセル" IsCancel="True" />
+            <Button x:Name="SaveButton" DockPanel.Dock="Right" Content="保存" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0"
+                    IsDefault="True" Click="SaveButton_Click" />
+        </DockPanel>
+    </StackPanel>
+    </Border>
+    </ScrollViewer>
+</Window>

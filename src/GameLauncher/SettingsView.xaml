@@ -1,0 +1,64 @@
+<UserControl x:Class="GameLauncher.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <Style x:Key="Heading" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="Note" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{StaticResource FgMuted}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource Surface}" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="16" />
+            <Setter Property="Margin" Value="0,0,0,16" />
+        </Style>
+    </UserControl.Resources>
+    <DockPanel>
+        <Grid DockPanel.Dock="Top" Height="40" Margin="24,20,24,0">
+            <TextBlock Text="設定" Style="{StaticResource Heading}" FontSize="22" />
+        </Grid>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False" Margin="0,16,0,0">
+            <StackPanel Margin="24,0,24,0">
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="保存先" Style="{StaticResource Heading}" />
+                        <TextBlock Style="{StaticResource Note}" Margin="0,2,0,12"
+                                   Text="プレイ時間の記録、登録したゲーム、画像、表示の設定、控えを、まとめてこのフォルダーに保存します。" />
+                        <TextBox x:Name="FolderText" IsReadOnly="True" AutomationProperties.Name="今の保存先" />
+                        <WrapPanel Margin="0,12,0,0">
+                            <Button x:Name="ChangeButton" Content="変更" Style="{StaticResource PrimaryButton}"
+                                    Margin="0,0,8,8" Click="ChangeButton_Click" />
+                            <Button Content="フォルダーを開く" Margin="0,0,8,8" Click="OpenButton_Click" />
+                            <Button x:Name="DefaultButton" Content="既定に戻す" Margin="0,0,8,8"
+                                    Click="DefaultButton_Click" />
+                        </WrapPanel>
+                        <TextBlock Style="{StaticResource Note}" Margin="0,4,0,0"
+                                   Text="変更すると、今の記録を新しい場所にコピーします。元の場所の記録は消しません。" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="このアプリについて" Style="{StaticResource Heading}" />
+                        <TextBlock x:Name="VersionText" Style="{StaticResource Note}" Margin="0,2,0,12" />
+                        <TextBlock Style="{StaticResource Note}" Margin="0,0,0,4"
+                                   Text="MIT License — Copyright (c) 2026 レミィログ" />
+                        <TextBlock Style="{StaticResource Note}"
+                                   Text="次のフォントを使っています。どちらも SIL Open Font License 1.1 です。" />
+                        <TextBlock Style="{StaticResource Note}" Margin="0,4,0,0"
+                                   Text="Noto Sans JP — Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'" />
+                        <TextBlock Style="{StaticResource Note}"
+                                   Text="DotGothic16 — Copyright 2020 The DotGothic16 Project Authors" />
+                        <TextBlock Style="{StaticResource Note}" Margin="0,4,0,12"
+                                   Text="Microsoft の .NET を使っています。ライセンスの全文は、アプリの licenses フォルダーにあります。" />
+                        <Button Content="ライセンスを開く" HorizontalAlignment="Left" Click="LicenseButton_Click" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

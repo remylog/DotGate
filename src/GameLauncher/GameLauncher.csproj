@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- できあがる exe の名前とアイコンです。 -->
+    <AssemblyName>DotGate</AssemblyName>
+    <RootNamespace>GameLauncher</RootNamespace>
+    <Product>ドットゲート</Product>
+    <AssemblyTitle>ドットゲート</AssemblyTitle>
+    <Version>1.0.0</Version>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <SatelliteResourceLanguages>ja</SatelliteResourceLanguages>
+    <ApplicationIcon>DotGate.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\GameLauncher.Core\GameLauncher.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- 画面の文字の形です。アプリに組み込むので、通信はしません。ライセンスの全文も一緒に置きます。 -->
+    <Resource Include="Fonts\*.ttf" />
+    <None Include="..\..\LICENSE" Link="licenses\DotGate-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fonts\*-OFL.txt" Link="licenses\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

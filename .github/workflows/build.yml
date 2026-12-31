@@ -1,0 +1,66 @@
+# テストをして、インストーラーと zip を作ります。
+# v1.0.0 のような印（タグ）を付けたときは、公開前の下書きのリリースも作ります。公開は、GitHub の画面で人が行います。
+name: build
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      - name: Check that the tag matches the version
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        run: |
+          $version = ([xml](Get-Content src/GameLauncher/GameLauncher.csproj -Raw)).SelectSingleNode('//Version').InnerText
+          if ($env:GITHUB_REF_NAME -ne "v$version") { throw "タグ $env:GITHUB_REF_NAME と版の番号 $version が違います。" }
+      - name: Test
+        run: dotnet test -c Release
+      - name: Package
+        shell: powershell
+        run: ./package.ps1 -RequireInstaller
+      - name: Test the installer
+        shell: pwsh
+        run: ./installer/test-installer.ps1 -Setup (Get-ChildItem 配布/DotGate-Setup-*.exe).FullName -ScreenFolder screens
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: screens
+          path: screens/*
+          retention-days: 7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: DotGate
+          path: 配布/*
+          if-no-files-found: error
+          retention-days: 7
+
+  draft-release:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: windows-2025
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Download the files made by the build job
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download $env:GITHUB_RUN_ID -R $env:GITHUB_REPOSITORY -n DotGate -D files
+          gh release create $env:GITHUB_REF_NAME (Get-ChildItem files).FullName -R $env:GITHUB_REPOSITORY --draft --verify-tag --title "ドットゲート $($env:GITHUB_REF_NAME.TrimStart('v'))" --notes "DotGate-Setup の exe がインストーラーです。インストールせずに使う場合は、zip を展開してください。"

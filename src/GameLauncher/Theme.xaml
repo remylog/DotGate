@@ -1,0 +1,369 @@
+<!-- 「ドットゲート デザインシステム」の色、文字、部品の形です。色はここだけで決めます。 -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="Bg" Color="#F2F2F2" />
+    <SolidColorBrush x:Key="Surface" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="Placeholder" Color="#E0E0E0" />
+    <SolidColorBrush x:Key="Fg" Color="#1A1A1A" />
+    <SolidColorBrush x:Key="FgMuted" Color="#5F5F5F" />
+    <SolidColorBrush x:Key="Line" Color="#858585" />
+    <SolidColorBrush x:Key="Primary" Color="#2E2E2E" />
+    <SolidColorBrush x:Key="PrimaryHover" Color="#000000" />
+    <!-- デザインシステムにエラーの色がないため、以前からの赤を使います。 -->
+    <SolidColorBrush x:Key="Error" Color="#B00020" />
+
+    <!-- 左側の帯だけに使います。 -->
+    <LinearGradientBrush x:Key="SidebarGradient" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#1A1A1A" />
+        <GradientStop Offset="0.5" Color="#2E2E2E" />
+        <GradientStop Offset="1" Color="#5F5F5F" />
+    </LinearGradientBrush>
+    <!-- 左側の帯の上で、マウスを乗せたときの地の色です。 -->
+    <SolidColorBrush x:Key="SidebarHover" Color="#33FFFFFF" />
+
+    <!-- Pixel は、ロゴと、画像がないゲームの1文字だけに使います。 -->
+    <FontFamily x:Key="Pixel">pack://application:,,,/Fonts/#DotGothic16, Yu Gothic UI</FontFamily>
+    <FontFamily x:Key="Sans">pack://application:,,,/Fonts/#Noto Sans JP, Yu Gothic UI</FontFamily>
+
+    <Style x:Key="AppWindow" TargetType="Window">
+        <Setter Property="Background" Value="{StaticResource Bg}" />
+        <Setter Property="Foreground" Value="{StaticResource Fg}" />
+        <Setter Property="FontFamily" Value="{StaticResource Sans}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="UseLayoutRounding" Value="True" />
+    </Style>
+
+    <Style x:Key="FocusFrame">
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Rectangle Margin="-5" Stroke="{StaticResource Primary}" StrokeThickness="3" RadiusX="6" RadiusY="6" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="SidebarFocusFrame">
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Rectangle Margin="-5" Stroke="{StaticResource Surface}" StrokeThickness="3" RadiusX="6" RadiusY="6" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- 標準のボタン（白い地に枠線） -->
+    <Style TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource Surface}" />
+        <Setter Property="Foreground" Value="{StaticResource Fg}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Line}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Height" Value="38" />
+        <Setter Property="Padding" Value="16,0" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusFrame}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}"
+                            CornerRadius="4">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{StaticResource Placeholder}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="Foreground" Value="{StaticResource FgMuted}" />
+                <Setter Property="BorderBrush" Value="{StaticResource Placeholder}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- いちばん使うボタン（濃いグレー） -->
+    <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="Background" Value="{StaticResource Primary}" />
+        <Setter Property="Foreground" Value="{StaticResource Surface}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Primary}" />
+        <Setter Property="MinWidth" Value="96" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{StaticResource PrimaryHover}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- 左側の帯に置く、いちばん使うボタン（白） -->
+    <Style x:Key="SidePrimaryButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="BorderBrush" Value="{StaticResource Surface}" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource SidebarFocusFrame}" />
+        <Style.Triggers>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Background" Value="{StaticResource Surface}" />
+                <Setter Property="Opacity" Value="0.6" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- 左側の帯に置く、そのほかのボタン（枠線だけ） -->
+    <Style x:Key="SideButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{StaticResource Surface}" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource SidebarFocusFrame}" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{StaticResource SidebarHover}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Foreground" Value="{StaticResource Surface}" />
+                <Setter Property="Opacity" Value="0.6" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style TargetType="Label">
+        <Setter Property="Foreground" Value="{StaticResource Fg}" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Padding" Value="0,16,0,4" />
+    </Style>
+
+    <Style TargetType="TextBox">
+        <Setter Property="Background" Value="{StaticResource Surface}" />
+        <Setter Property="Foreground" Value="{StaticResource Fg}" />
+        <Setter Property="CaretBrush" Value="{StaticResource Fg}" />
+        <Setter Property="SelectionBrush" Value="{StaticResource Line}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Line}" />
+        <Setter Property="MinHeight" Value="36" />
+        <Setter Property="Padding" Value="8,4" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Grid>
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="1" CornerRadius="4" />
+                        <Border x:Name="Focus" BorderBrush="{StaticResource Primary}" BorderThickness="3" CornerRadius="4"
+                                Visibility="Hidden" />
+                        <ScrollViewer x:Name="PART_ContentHost" Margin="3" Focusable="False"
+                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Focus" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{StaticResource Fg}" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusFrame}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <StackPanel Orientation="Horizontal" Background="Transparent">
+                        <Ellipse x:Name="Mark" Width="16" Height="16" VerticalAlignment="Center"
+                                 Fill="{StaticResource Surface}" Stroke="{StaticResource FgMuted}" StrokeThickness="1" />
+                        <ContentPresenter Margin="8,0,0,0" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Mark" Property="Fill" Value="{StaticResource Placeholder}" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Mark" Property="Fill" Value="{StaticResource Surface}" />
+                            <Setter TargetName="Mark" Property="Stroke" Value="{StaticResource Primary}" />
+                            <Setter TargetName="Mark" Property="StrokeThickness" Value="5" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="CheckBox">
+        <Setter Property="Foreground" Value="{StaticResource Fg}" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusFrame}" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="CheckBox">
+                    <DockPanel Background="Transparent">
+                        <Border x:Name="Box" Width="20" Height="20" VerticalAlignment="Center"
+                                Background="{StaticResource Surface}" BorderBrush="{StaticResource FgMuted}"
+                                BorderThickness="1" CornerRadius="4">
+                            <Path x:Name="Mark" Data="M3,9 L7,13 L15,4" Stroke="{StaticResource Surface}"
+                                  StrokeThickness="2.5" Visibility="Hidden" />
+                        </Border>
+                        <ContentPresenter Margin="12,0,0,0" VerticalAlignment="Center" />
+                    </DockPanel>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Box" Property="Background" Value="{StaticResource Placeholder}" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Box" Property="Background" Value="{StaticResource Primary}" />
+                            <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource Primary}" />
+                            <Setter TargetName="Mark" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- 開いて1つを選ぶ欄 -->
+    <Style TargetType="ComboBoxItem">
+        <Setter Property="Foreground" Value="{StaticResource Fg}" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBoxItem">
+                    <Border x:Name="Back" Background="Transparent" Padding="12,8">
+                        <ContentPresenter />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Back" Property="Background" Value="{StaticResource Primary}" />
+                            <Setter Property="Foreground" Value="{StaticResource Surface}" />
+                        </Trigger>
+                        <Trigger Property="IsHighlighted" Value="True">
+                            <Setter TargetName="Back" Property="Background" Value="{StaticResource Placeholder}" />
+                            <Setter Property="Foreground" Value="{StaticResource Fg}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="ComboBox">
+        <Setter Property="Foreground" Value="{StaticResource Fg}" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Height" Value="38" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusFrame}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBox">
+                    <Grid>
+                        <ToggleButton Focusable="False" ClickMode="Press"
+                                      IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                            <ToggleButton.Template>
+                                <ControlTemplate TargetType="ToggleButton">
+                                    <Border x:Name="Frame" Background="{StaticResource Surface}"
+                                            BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="4">
+                                        <Path Data="M0,0 L5,5 L10,0" Stroke="{StaticResource Primary}"
+                                              StrokeThickness="2" HorizontalAlignment="Right"
+                                              VerticalAlignment="Center" Margin="0,0,10,0" />
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="Frame" Property="Background"
+                                                    Value="{StaticResource Placeholder}" />
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </ToggleButton.Template>
+                        </ToggleButton>
+                        <ContentPresenter Content="{TemplateBinding SelectionBoxItem}" Margin="12,0,24,0"
+                                          VerticalAlignment="Center" IsHitTestVisible="False" />
+                        <Popup x:Name="PART_Popup" Placement="Bottom" Focusable="False" AllowsTransparency="True"
+                               IsOpen="{TemplateBinding IsDropDownOpen}">
+                            <Border Background="{StaticResource Surface}" BorderBrush="{StaticResource Line}"
+                                    BorderThickness="1" MinWidth="{TemplateBinding ActualWidth}">
+                                <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained" />
+                            </Border>
+                        </Popup>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- 並べて1つを選ぶボタン（選んだほうが濃いグレー） -->
+    <Style x:Key="SegmentButton" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{StaticResource Fg}" />
+        <Setter Property="Background" Value="{StaticResource Surface}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Line}" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Padding" Value="16,0" />
+        <Setter Property="Height" Value="38" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusFrame}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="1" Padding="{TemplateBinding Padding}" CornerRadius="4">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{StaticResource Placeholder}" />
+            </Trigger>
+            <Trigger Property="IsChecked" Value="True">
+                <Setter Property="Background" Value="{StaticResource Primary}" />
+                <Setter Property="Foreground" Value="{StaticResource Surface}" />
+                <Setter Property="BorderBrush" Value="{StaticResource Primary}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- 左側のメニュー（今いる画面だけ、太字と左側の3つのドット） -->
+    <Style x:Key="MenuButton" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{StaticResource Surface}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Height" Value="38" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource SidebarFocusFrame}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Border Background="{TemplateBinding Background}" CornerRadius="4">
+                        <Grid>
+                            <Path x:Name="Dots" Data="M0,0h4v4h-4z M0,6h4v4h-4z M0,12h4v4h-4z"
+                                  Fill="{StaticResource Surface}" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                  RenderOptions.EdgeMode="Aliased" Visibility="Hidden" />
+                            <ContentPresenter VerticalAlignment="Center" Margin="16,0,8,0" />
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Dots" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{StaticResource SidebarHover}" />
+            </Trigger>
+            <Trigger Property="IsChecked" Value="True">
+                <Setter Property="FontWeight" Value="Bold" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.6" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- ゲーム画像の枠です。画像がないときだけ、グレーの地を付けます。 -->
+    <Style x:Key="ArtBorder" TargetType="Border">
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="RenderOptions.BitmapScalingMode" Value="HighQuality" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Image}" Value="{x:Null}">
+                <Setter Property="Background" Value="{StaticResource Placeholder}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+</ResourceDictionary>
